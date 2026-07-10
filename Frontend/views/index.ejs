@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Full Stack App</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f2f2f2;
+            padding:40px;
+        }
+
+        table{
+            border-collapse:collapse;
+            width:70%;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:left;
+        }
+
+        th{
+            background:#4CAF50;
+            color:white;
+        }
+
+        h1{
+            color:#333;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Users from MySQL Database</h1>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+</tr>
+
+<% users.forEach(user=>{ %>
+
+<tr>
+
+<td><%= user.id %></td>
+
+<td><%= user.name %></td>
+
+<td><%= user.email %></td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</body>
+</html>

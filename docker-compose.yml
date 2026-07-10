@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+
+  db:
+
+    image: mysql:8.4
+
+    container_name: mysql-container
+
+    restart: always
+
+    env_file:
+      - .env
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+
+    build: ./Backend
+
+    container_name: backend
+
+    restart: always
+
+    env_file:
+      - .env
+
+    depends_on:
+      - db
+
+    ports:
+      - "5000:5000"
+
+  frontend:
+
+    build: ./Frontend
+
+    container_name: frontend
+
+    restart: always
+
+    depends_on:
+      - backend
+
+    ports:
+      - "3001:3000"
+
+volumes:
+
+  mysql-data:
